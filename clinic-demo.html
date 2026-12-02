@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fb">
+  <title>CarePlus Clinic — Practice dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/clinic.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Clinic navigation">
+      <a class="brand" href="#" aria-label="CarePlus home">
+        <span class="brand-mark"><span></span><span></span></span>
+        <span class="brand-copy"><strong>careplus</strong><small>CLINIC MANAGEMENT</small></span>
+      </a>
+
+      <div class="clinic-switcher">
+        <div class="clinic-avatar">CP</div>
+        <div class="clinic-details"><strong>CarePlus Clinic</strong><span>Andheri West, Mumbai</span></div>
+        <span class="switch-chevron">⌄</span>
+      </div>
+
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-section="Overview" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/></svg></span>Overview</button>
+        <button class="nav-link" data-section="Appointments" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>Appointments<span class="nav-count">8</span></button>
+        <button class="nav-link" data-section="Patients" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Patients</button>
+        <button class="nav-link" data-section="Schedule" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Schedule</button>
+        <button class="nav-link" data-section="Billing" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span>Billing</button>
+
+        <div class="nav-caption nav-caption-spaced">INSIGHTS</div>
+        <button class="nav-link" data-section="Reports" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span>Reports</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✳</div><strong>Need a hand?</strong><p>Our team is here to help you get started.</p><button type="button" class="help-button" data-toast="Your clinic success team will be in touch.">Contact support <span>↗</span></button></div>
+        <button class="profile-button" type="button" data-toast="Profile settings are part of this demo.">
+          <span class="doctor-avatar">AS</span><span class="profile-copy"><strong>Dr. Aarav Sharma</strong><small>Clinic administrator</small></span><span class="profile-menu">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="demo-pill"><i></i> DEMO MODE</span>
+          <button class="icon-button notification-button" type="button" aria-label="Notifications" data-toast="You're all caught up!"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i></i></button>
+          <span class="topbar-divider"></span>
+          <button class="topbar-user" type="button" data-toast="Signed in as Dr. Aarav Sharma."><span class="doctor-avatar small">AS</span><span>Dr. Aarav Sharma</span><b>⌄</b></button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div id="overviewContent">
+        <section class="page-heading">
+          <div><div class="date-line"><span class="date-dot"></span><span id="currentDate">MONDAY, 12 AUGUST 2024</span></div><h1>Good morning, Dr. Sharma <span class="wave">✦</span></h1><p>Here’s what’s happening at your clinic today.</p></div>
+          <button class="primary-button" id="newAppointmentButton" type="button"><span>＋</span> New appointment</button>
+        </section>
+
+        <section class="stats-grid" aria-label="Clinic statistics">
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">Total patients</span><span class="stat-icon mint"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></div><div class="stat-value" id="totalPatients">1,284</div><div class="stat-foot"><span class="trend-positive">↗ 12.8%</span><span>vs. last month</span></div><div class="sparkline spark-mint"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">Appointments today</span><span class="stat-icon blue"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span></div><div class="stat-value" id="todayAppointments">8</div><div class="stat-foot"><span class="trend-neutral">● On schedule</span><span>2 new bookings</span></div><div class="sparkline spark-blue"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">Awaiting check-in</span><span class="stat-icon amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div class="stat-value" id="waitingPatients">3</div><div class="stat-foot"><span class="trend-warning">● Next at 10:30 AM</span><span>In the next hour</span></div><div class="sparkline spark-amber"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">Revenue this month</span><span class="stat-icon violet"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span></div><div class="stat-value revenue-value" id="monthlyRevenue">₹2,48,500</div><div class="stat-foot"><span class="trend-positive">↗ 8.2%</span><span>vs. last month</span></div><div class="sparkline spark-violet"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        </section>
+
+        <section class="middle-grid">
+          <article class="panel activity-panel">
+            <div class="panel-heading"><div><h2>Appointment activity</h2><p>Your clinic’s appointment volume</p></div><button class="select-button" id="chartPeriod" type="button">This week <span>⌄</span></button></div>
+            <div class="chart-legend"><span><i class="legend-teal"></i>Appointments</span><span><i class="legend-light"></i>Completed</span></div>
+            <div class="chart-wrap" role="img" aria-label="Bar chart showing appointment activity throughout the week">
+              <div class="chart-y-labels"><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div>
+              <div class="chart-content"><div class="chart-grid-lines"><i></i><i></i><i></i><i></i><i></i></div><div class="chart-bars">
+                <div class="bar-group"><div class="bar-pair"><i class="bar total" style="--height:42%"></i><i class="bar complete" style="--height:29%"></i></div><span>Mon</span></div>
+                <div class="bar-group"><div class="bar-pair"><i class="bar total" style="--height:62%"></i><i class="bar complete" style="--height:43%"></i></div><span>Tue</span></div>
+                <div class="bar-group"><div class="bar-pair"><i class="bar total" style="--height:52%"></i><i class="bar complete" style="--height:36%"></i></div><span>Wed</span></div>
+                <div class="bar-group"><div class="bar-pair"><i class="bar total" style="--height:83%"></i><i class="bar complete" style="--height:60%"></i></div><span>Thu</span></div>
+                <div class="bar-group"><div class="bar-pair"><i class="bar total" style="--height:68%"></i><i class="bar complete" style="--height:48%"></i></div><span>Fri</span></div>
+                <div class="bar-group"><div class="bar-pair"><i class="bar total" style="--height:94%"></i><i class="bar complete" style="--height:71%"></i></div><span>Sat</span></div>
+                <div class="bar-group"><div class="bar-pair"><i class="bar total" style="--height:35%"></i><i class="bar complete" style="--height:24%"></i></div><span>Sun</span></div>
+              </div></div>
+            </div>
+          </article>
+
+          <article class="panel schedule-panel">
+            <div class="panel-heading"><div><h2>Up next</h2><p>Your upcoming appointments</p></div><button class="text-link" type="button" data-section-link="Appointments">View all <span>→</span></button></div>
+            <div class="next-list" id="nextAppointments"></div>
+            <button class="schedule-footer" type="button" data-section-link="Schedule">View full schedule <span>→</span></button>
+          </article>
+        </section>
+
+        <section class="panel appointments-panel">
+          <div class="appointments-heading"><div><div class="table-title-row"><h2>Today's appointments</h2><span class="live-badge"><i></i> LIVE</span></div><p>Manage your patient queue for today</p></div><button class="outline-button" id="exportButton" type="button"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Export</button></div>
+          <div class="table-toolbar">
+            <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="searchInput" type="search" placeholder="Search patients..." autocomplete="off"><kbd>⌘ K</kbd></label>
+            <div class="filter-group" role="group" aria-label="Filter appointments">
+              <button class="filter-button selected" data-filter="All" type="button">All <span id="allCount">8</span></button>
+              <button class="filter-button" data-filter="Scheduled" type="button">Scheduled</button>
+              <button class="filter-button" data-filter="Checked in" type="button">Checked in</button>
+              <button class="filter-button" data-filter="Completed" type="button">Completed</button>
+            </div>
+          </div>
+          <div class="table-scroll"><table><thead><tr><th>PATIENT</th><th>TIME</th><th>DOCTOR</th><th>VISIT TYPE</th><th>STATUS</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="appointmentRows"></tbody></table><div class="empty-state" id="emptyState" hidden><span>⌕</span><strong>No appointments found</strong><p>Try changing your search or filter.</p></div></div>
+          <div class="table-footer"><span id="tableSummary">Showing 8 of 8 appointments</span><div class="pagination"><button type="button" disabled aria-label="Previous page">‹</button><button type="button" class="current-page" aria-label="Page 1">1</button><button type="button" disabled aria-label="Next page">›</button></div></div>
+        </section>
+
+        <footer class="page-footer"><span>© 2024 CarePlus Clinic</span><span>All data shown is fictional and for demonstration only.</span><button type="button" data-toast="CarePlus Clinic demo · version 1.0">About this demo</button></footer>
+        </div>
+        <section id="sectionView" class="section-view" hidden aria-live="polite"></section>
+      </div>
+    </main>
+  </div>
+  <button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation" tabindex="-1" hidden></button>
+
+  <div class="modal-backdrop" id="appointmentModal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><span class="modal-eyebrow">PATIENT SCHEDULING</span><h2 id="modalTitle">New appointment</h2><p>Add a patient to today’s clinic schedule.</p></div><button class="modal-close" id="closeModal" type="button" aria-label="Close dialog">×</button></div>
+      <form id="appointmentForm">
+        <label class="form-field"><span>Patient name <b>*</b></span><input name="patient" required maxlength="70" placeholder="e.g. Rohan Verma"></label>
+        <div class="form-row"><label class="form-field"><span>Phone number <b>*</b></span><input name="phone" required inputmode="tel" maxlength="16" placeholder="+91 98765 43210"></label><label class="form-field"><span>Appointment date <b>*</b></span><input name="date" id="appointmentDate" required type="date"></label></div>
+        <div class="form-row"><label class="form-field"><span>Time slot <b>*</b></span><select name="time" required><option value="10:00 AM">10:00 AM</option><option value="10:30 AM">10:30 AM</option><option value="11:00 AM">11:00 AM</option><option value="11:30 AM">11:30 AM</option><option value="12:00 PM">12:00 PM</option><option value="12:30 PM">12:30 PM</option><option value="02:00 PM">02:00 PM</option><option value="02:30 PM">02:30 PM</option><option value="03:00 PM">03:00 PM</option><option value="03:30 PM">03:30 PM</option><option value="04:00 PM">04:00 PM</option><option value="04:30 PM">04:30 PM</option><option value="05:00 PM">05:00 PM</option><option value="05:30 PM">05:30 PM</option></select></label><label class="form-field"><span>Visit type</span><select name="visit_type"><option>General consultation</option><option>Dental cleaning</option><option>Root canal follow-up</option><option>Tooth pain</option><option>Routine check-up</option></select></label></div>
+        <div class="form-error" id="formError" role="alert" hidden></div>
+        <div class="modal-actions"><button class="cancel-button" id="cancelModal" type="button">Cancel</button><button class="primary-button" type="submit"><span>＋</span> Create appointment</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script src="/static/clinic.js" defer></script>
+</body>
+</html>
